@@ -98,35 +98,20 @@
         android:layout_gravity="top|start"
         android:layout_marginStart="12dp"
         android:layout_marginTop="8dp"
+        android:background="#33000000"
+        android:padding="4dp"
         android:text="Frame: 0ms | Pipe: 0ms"
         android:textColor="#AAAAAA"
         android:textSize="11sp" />
 
-    <!-- Нижняя панель режимов -->
-    <LinearLayout
-        android:id="@+id/llModesBottom"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center"
-        android:paddingBottom="16dp"
-        android:layout_gravity="bottom">
-
-        <Button
-            android:id="@+id/btn4K"
-            android:layout_width="0dp"
-            android:layout_height="44dp"
-            android:layout_weight="1"
-            android:text="4K"
-            android:textSize="12sp"
-            android:backgroundTint="#888888" />
-        <Button
-            android:id="@+id/btnSettings"
-            android:layout_width="0dp"
-            android:layout_height="44dp"
-            android:layout_weight="1"
-            android:text="⚙️"
-            android:textSize="14sp" />
-    </LinearLayout>
-
+    <!-- Нижняя панель — только настройки -->
+    <Button
+        android:id="@+id/btnSettings"
+        android:layout_width="80dp"
+        android:layout_height="80dp"
+        android:layout_gravity="bottom|center"
+        android:layout_marginBottom="40dp"
+        android:text="⚙️"
+        android:textSize="28sp"
+        android:backgroundTint="#888888" />
 </FrameLayout>

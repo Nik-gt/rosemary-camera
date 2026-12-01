@@ -180,8 +180,7 @@ class MainActivity : AppCompatActivity() {
 			if (isRecording) stopRecording() else startRecording()
 		}
 
-		// Кнопки режимов
-		 findViewById<Button>(R.id.btn4K).setOnClickListener { changeMode(ModeConfig.MODE_4K) }
+		// Кнопка настроек
 		 findViewById<Button>(R.id.btnSettings).setOnClickListener {
 			startActivity(Intent(this, SettingsActivity::class.java))
 		}
