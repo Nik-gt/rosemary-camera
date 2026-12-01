@@ -41,11 +41,13 @@
             android:text="50"
             android:inputType="number"
             android:background="#333333"
-            android:padding="8dp"
+            android:padding="4dp"
             android:gravity="center"
             android:textColor="#FFFFFF"
             android:textColorHint="#999999"
-            android:textSize="18sp" />
+            android:textSize="18sp"
+            android:lines="1"
+            android:maxLines="1" />
 
         <TextView
             android:layout_width="wrap_content"
@@ -95,11 +97,13 @@
             android:text="1600"
             android:inputType="number"
             android:background="#333333"
-            android:padding="8dp"
+            android:padding="4dp"
             android:gravity="center"
             android:textColor="#FFFFFF"
             android:textColorHint="#999999"
-            android:textSize="18sp" />
+            android:textSize="18sp"
+            android:lines="1"
+            android:maxLines="1" />
 
         <TextView
             android:layout_width="wrap_content"
@@ -118,11 +122,13 @@
             android:text="4000"
             android:inputType="number"
             android:background="#333333"
-            android:padding="8dp"
+            android:padding="4dp"
             android:gravity="center"
             android:textColor="#FFFFFF"
             android:textColorHint="#999999"
-            android:textSize="18sp" />
+            android:textSize="18sp"
+            android:lines="1"
+            android:maxLines="1" />
 
         <TextView
             android:layout_width="wrap_content"
@@ -141,11 +147,13 @@
             android:text="30"
             android:inputType="number"
             android:background="#333333"
-            android:padding="8dp"
+            android:padding="4dp"
             android:gravity="center"
             android:textColor="#FFFFFF"
             android:textColorHint="#999999"
-            android:textSize="18sp" />
+            android:textSize="18sp"
+            android:lines="1"
+            android:maxLines="1" />
 
         <TextView
             android:layout_width="wrap_content"

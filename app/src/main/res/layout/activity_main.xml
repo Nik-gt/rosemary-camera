@@ -65,15 +65,7 @@
                 android:background="@drawable/zoom_circle_bg" />
         </LinearLayout>
 
-        <!-- Статистика — без фона, мелкий шрифт -->
-        <TextView
-            android:id="@+id/tvFrameTime"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Frame: 0ms | Pipe: 0ms"
-            android:textColor="#AAAAAA"
-            android:textSize="11sp"
-            android:layout_marginBottom="8dp" />
+
 
         <!-- Таймер — белый -->
         <TextView
@@ -97,6 +89,18 @@
             android:scaleType="centerInside"
             android:padding="16dp" />
     </LinearLayout>
+
+    <!-- Статистика — прикреплена к левому верху, независима от кнопки -->
+    <TextView
+        android:id="@+id/tvFrameTime"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|start"
+        android:layout_marginStart="12dp"
+        android:layout_marginTop="8dp"
+        android:text="Frame: 0ms | Pipe: 0ms"
+        android:textColor="#AAAAAA"
+        android:textSize="11sp" />
 
     <!-- Нижняя панель режимов -->
     <LinearLayout
