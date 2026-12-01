@@ -15,5 +15,8 @@ Keystore/
 # OS
 Thumbs.db
 
+# Debug/working files
+ADB_IP.txt
+
 # Old broken build script
 !build-project-to-apk-gradle.bat
