@@ -791,11 +791,28 @@ private fun initBackgroundMode() {
     private fun getIsoLimitFromSettings(): Int {
         val prefs = getSharedPreferences("camera_settings", MODE_PRIVATE)
         return when (prefs.getInt("isoLimit", 0)) {
-            0 -> 1600
-            1 -> 800
-            2 -> 400
-            3 -> 200
+            0 -> 6400
+            1 -> 6400
+            2 -> 3200
+            3 -> 1600
+            4 -> 800
+            5 -> 400
+            6 -> 200
             else -> 1600
+        }
+    }
+
+    private fun getMaxShutterMicros(): Int {
+        val prefs = getSharedPreferences("camera_settings", MODE_PRIVATE)
+        return when (prefs.getInt("maxShutter", 6)) {
+            0 -> 16667   // 1/60
+            1 -> 8000    // 1/125
+            2 -> 4000    // 1/250
+            3 -> 2000    // 1/500
+            4 -> 1000    // 1/1000
+            5 -> 500     // 1/2000
+            6 -> 250     // 1/4000
+            else -> 250
         }
     }
 
@@ -1117,6 +1134,8 @@ private fun initBackgroundMode() {
 		// Приблизительная привязка к MTK gain (требует проверки на устройстве).
 		val isoLimit = getIsoLimitFromSettings()
 		val sensorGain = when (isoLimit) {
+			6400 -> 32000
+			3200 -> 16000
 			1600 -> 8000
 			800 -> 3424
 			400 -> 1712
@@ -1124,6 +1143,10 @@ private fun initBackgroundMode() {
 			else -> 3424
 		}
 		setVendorTag(builder, "com.mediatek.3afeature.aeSensorGain", sensorGain)
+		
+		// Максимальный затвор (минимальная экспозиция)
+		val maxShutter = getMaxShutterMicros()
+		setVendorTag(builder, "com.mediatek.3afeature.aeShutterSpeed", maxShutter)
 		
 		val aeRange = getEffectiveAeFpsRange()
 		builder.set(CaptureRequest.CONTROL_AE_TARGET_FPS_RANGE, android.util.Range(aeRange.first, aeRange.second))

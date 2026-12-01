@@ -1,40 +1,71 @@
-# rosemary-camera
+# My Universal Camera
 
-Проект видео-камеры для **Poco M5S** (rosemary, 2207117BPG) и других устройств на **MediaTek Helio G95** (MT6769).
+> Объединённая камера-приложение для Xiaomi POCO M5S (rosemary / POCO 2207117BPG)
 
-## Главная фишка
+## 📱 Target Device
 
-В системе MIUI 13-14 есть приложение для записи видео MIUI Camera, которое позволяет записывать со стабилизацией только в 1080p30 и электронным EIS. Но электронная стабилизация в этом режиме работает в урезанном варианте — стабилизатор отрубает часть кадра (~20%), при любом движении и повороте телефона 'по' и 'против' часовой стрелки видно, как изображение портится и прямые линии и грани становятся округлыми.
+- **POCO M5S** (MIUI 14 / Android 13)
+- Chipset: MediaTek Helio G99
+- Sensor: OV64B 4624×3472, Camera HAL Level 3
+- Max video: 3840×2160 @ 30fps (33.3ms delay)
 
-**В проекте** представлено приложении для записи только видео с высоким разрешением 4K30 используя стабилизацию EIS, но в режиме полного кадра.
-Full EIS режим позволяет стабилизировать на полном кадре 4624×3038 сенсора OV64B. Так же он работает без проблем с производительностью, которые возникают, если просто без манипуляций включить 4k30 с EIS или 1080p30 EIS в стоковой камере.
+## 🎥 Режимы
 
+| # | Кнопка | Разрешение | FPS | Стаб. | Ночной | PixelBinning |
+|---|--------|-----------|-----|-------|--------|-------------|
+| 1 | 4K EIS | 3840×2160 | 30 | EIS | — | — |
+| 2 | 1.5x Zoom | 1920×1080 | 30 | EIS | — | — |
+| 3 | 2.0x Zoom | 1920×1080 | 30 | EIS | — | — |
+| 4 | 🌙 Night | 3840×2160 | 30 | EIS | GREEN | — |
+| 5 | 🌙 Night Zoom | 1920×1080 | 30 | EIS | GREEN | — |
+| 6 | 🌙 Night Ultra | 3840×2160 | 15 | EIS | GREEN | 4-in-1 |
+| 7 | 🌙 Night Ultra Color | 3840×2160 | 15 | EIS | COLOR | 4-in-1 |
 
-## Специальная сессия камеры
+## 🛠 Фичи
 
-`SessionConfiguration` с тегом **0x8004** (32772 в десятичной системе) — это MTK-специфичный конфиг сессии камеры, без него 4K30 EIS не работает.
+- **Вендорные теги MTK/Xiaomi** — прямой доступ к HAL через Camera2 API
+- **Фоновая запись** — запись через виджет на рабочем столе, приложение сворачивается
+- **Ночной режим** — удлинение выдержки, отключение AE/AWB, цветная коррекция
+- **PixelBinning (4-in-1)** — удвоение светочувствительности ночью
+- **Виджеты** — быстрый старт записи одним нажатием
+- **Настраиваемый bitrate** — 50 / 70 / 100 МБ/с, 3DNR, ISO limit
+- **Фонарик** — программное управление TORCH
 
-```kotlin
-val sessionConfig = SessionConfiguration(0x8004)  // 0x8004 = 32772
+## 📦 Сборка
+
+```bash
+cd MyUniversalCamera
+gradlew assembleDebug    # debug APK
+gradlew assembleRelease  # release APK
 ```
 
-## Другие ключевые параметры:
+APK будет лежать в `app/build/outputs/apk/` с именем `rosemary-camera-V.0.1.1.apk`
 
-| Параметр | Значение | Зачем |
-|---|---|---|
-| `SCALER_CROP_REGION` | `Rect(0, 434, 4624, 3038)` | 4K viewport, EIS без лагов |
-| `SessionConfiguration` | `0x8004` (32772) | MTK спец-сессия для EIS |
-| `CONTROL_AE_TARGET_FPS_RANGE` | `Range(30, 30)` | Фикс 30fps, HAL не роняет на 20 |
-
-## Структура проекта
+## 📂 Структура
 
 ```
-app/src/main/java/com/camera/eisenabler/
-  MainActivity.kt          — камера, превью, запись
-  BackgroundRecordService.kt — фоновая запись (WakeLock + уведомление)
-  CameraWidgetProvider.kt   — виджет на домашний экран
+MyUniversalCamera/
+├── app/
+│   └── src/main/java/com/camera/universal/
+│       ├── MainActivity.kt         # Камера, запись, превью, зум, тач-кнопки
+│       ├── ModeConfig.kt           # Константы режимов, crop-прямоугольники
+│       ├── Modes/
+│       │   ├── Mode4k.kt           # База 4K EIS
+│       │   ├── ModeNight.kt        # Ночной зелёный
+│       │   ├── ModeNightColor.kt   # Ночной цветной
+│       │   ├── ModeNightUltra.kt   # Ultra + 4-in-1
+│       │   ├── ModeNightZoom.kt    # Ночной зум
+│       │   ├── ModeZoom15.kt       # 1.5x зум
+│       │   └── ModeZoom20.kt       # 2.0x зум
+│       ├── BackgroundRecordService.kt
+│       ├── CameraWidgetProvider.kt
+│       └── SettingsActivity.kt
 ```
 
-## Лицензия
+## ⚠️ Примечание
 
-Проект под MIT License.
+Приложение использует **кастомные вендорные теги** Xiaomi/MTK и работает только на MIUI 14 с камерой Camera2 Level 3. На других устройствах режимы могут не работать.
+
+## 📄 Лицензия
+
+Приватный проект для личного использования.

@@ -1,52 +1,128 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#000000">
 
     <TextureView
         android:id="@+id/textureView"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
 
-    <TextView
-        android:id="@+id/tvTimer"
+    <!-- Центральная панель управления (зум + таймер + стат + кнопка) -->
+    <LinearLayout
+        android:id="@+id/llCenterPanel"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_margin="24dp"
-        android:text="00:00:00"
-        android:textColor="#FF0000"
-        android:textSize="24sp"
-        android:textStyle="bold"
-        android:visibility="gone"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        android:orientation="vertical"
+        android:gravity="center"
+        android:layout_gravity="center"
+        android:layout_marginBottom="80dp">
 
-    <ImageButton
-        android:id="@+id/btnRecord"
-        android:layout_width="72dp"
-        android:layout_height="72dp"
-        android:layout_margin="32dp"
-        android:src="@android:drawable/ic_media_play"
-        android:background="@android:drawable/btn_default"
-        android:scaleType="centerInside"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
-		
-	<TextView
-		android:id="@+id/tvFrameTime"
-		android:layout_width="wrap_content"
-		android:layout_height="wrap_content"
-		android:layout_gravity="bottom|start"
-		android:layout_margin="16dp"
-		android:textColor="#FFFFFF"
-		android:background="#80000000"
-		android:padding="8dp"
-		android:text="Frame: 0ms | Pipe: 0ms" />
-</androidx.constraintlayout.widget.ConstraintLayout>
+        <!-- Зум кнопки -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginBottom="16dp">
+
+            <TextView
+                android:id="@+id/btnZoom1x"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:gravity="center"
+                android:text="1×"
+                android:textSize="14sp"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:background="@drawable/zoom_circle_bg" />
+
+            <View android:layout_width="12dp" android:layout_height="1dp" />
+
+            <TextView
+                android:id="@+id/btnZoom15"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:gravity="center"
+                android:text="1.5×"
+                android:textSize="12sp"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:background="@drawable/zoom_circle_bg" />
+
+            <View android:layout_width="12dp" android:layout_height="1dp" />
+
+            <TextView
+                android:id="@+id/btnZoom20"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:gravity="center"
+                android:text="2×"
+                android:textSize="13sp"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:background="@drawable/zoom_circle_bg" />
+        </LinearLayout>
+
+        <!-- Статистика — без фона, мелкий шрифт -->
+        <TextView
+            android:id="@+id/tvFrameTime"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Frame: 0ms | Pipe: 0ms"
+            android:textColor="#AAAAAA"
+            android:textSize="11sp"
+            android:layout_marginBottom="8dp" />
+
+        <!-- Таймер — белый -->
+        <TextView
+            android:id="@+id/tvTimer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="00:00:00"
+            android:textColor="#FFFFFF"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="16dp"
+            android:visibility="gone" />
+
+        <!-- Кнопка записи — красивая круглая красная -->
+        <ImageButton
+            android:id="@+id/btnRecord"
+            android:layout_width="80dp"
+            android:layout_height="80dp"
+            android:src="@android:drawable/ic_media_play"
+            android:background="@drawable/btn_record_round"
+            android:scaleType="centerInside"
+            android:padding="16dp" />
+    </LinearLayout>
+
+    <!-- Нижняя панель режимов -->
+    <LinearLayout
+        android:id="@+id/llModesBottom"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:paddingBottom="16dp"
+        android:layout_gravity="bottom">
+
+        <Button
+            android:id="@+id/btn4K"
+            android:layout_width="0dp"
+            android:layout_height="44dp"
+            android:layout_weight="1"
+            android:text="4K"
+            android:textSize="12sp"
+            android:backgroundTint="#888888" />
+        <Button
+            android:id="@+id/btnSettings"
+            android:layout_width="0dp"
+            android:layout_height="44dp"
+            android:layout_weight="1"
+            android:text="⚙️"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+</FrameLayout>

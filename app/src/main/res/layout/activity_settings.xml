@@ -50,20 +50,6 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="🔊 Аудио битрейт"
-            android:textSize="16sp"
-            android:textColor="#FFFFFF"
-            android:layout_marginTop="16dp" />
-
-        <Spinner android:id="@+id/spAudioBitrate"
-            android:layout_width="match_parent"
-            android:layout_height="64dp"
-            android:layout_marginTop="4dp"
-            android:layout_marginBottom="4dp" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
             android:text="🎬 Видео (разрешение + FPS)"
             android:textSize="16sp"
             android:textColor="#FFFFFF"
@@ -101,6 +87,20 @@
             android:layout_marginTop="16dp" />
 
         <Spinner android:id="@+id/spIsoLimit"
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="4dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="⏱️ Макс. затвор"
+            android:textSize="16sp"
+            android:textColor="#FFFFFF"
+            android:layout_marginTop="16dp" />
+
+        <Spinner android:id="@+id/spMaxShutter"
             android:layout_width="match_parent"
             android:layout_height="64dp"
             android:layout_marginTop="4dp"

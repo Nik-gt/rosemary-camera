@@ -1,52 +1,74 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
-	<uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
-	<uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA" />
-	<uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
 
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="true" />
+    <uses-feature
+        android:name="android.hardware.camera.level.full"
+        android:required="true" />
+    <uses-feature
+        android:name="android.hardware.camera.autofocus"
+        android:required="false" />
 
-    <uses-feature android:name="android.hardware.camera2" android:required="true" />
-    <uses-feature android:name="android.hardware.camera2.full" android:required="true" />
+    <uses-sdk tools:overrideLibrary="android.hardware.camera2" />
 
     <application
         android:allowBackup="true"
-        android:icon="@android:drawable/sym_def_app_icon"
-        android:label="@string/app_name"
-        android:requestLegacyExternalStorage="true"
-        android:theme="@style/Theme.EisEnabler">
+        android:fullBackupContent="true"
+        android:icon="@drawable/ic_launcher"
+        android:label="🎥 My Universal Camera"
+        android:theme="@style/Theme.MyUniversalCamera">
+
         <activity
             android:name=".MainActivity"
-			android:launchMode="singleTask"
             android:exported="true"
-			android:configChanges="orientation|screenSize|keyboardHidden">
+            android:screenOrientation="user"
+            android:windowSoftInputMode="adjustNothing">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-		
 
-	
-		<service
-			android:name=".BackgroundRecordService"
-			android:foregroundServiceType="camera"
-			android:exported="false" />
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="false"
+            android:screenOrientation="user" />
 
-		<receiver
-			android:name=".CameraWidgetProvider"
-			android:exported="true">
-			<intent-filter>
-				<action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-				<action android:name="com.camera.eisenabler.WIDGET_CLICK" />
-			</intent-filter>
-			<meta-data
-				android:name="android.appwidget.provider"
-				android:resource="@xml/widget_info" />
-		</receiver>
-	
-	</application>
+        <service
+            android:name=".BackgroundRecordService"
+            android:enabled="true"
+            android:exported="false"
+            android:foregroundServiceType="camera" />
+
+        <receiver
+            android:name=".CameraWidgetProvider"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.camera.universal.4K_RECORD" />
+                <action android:name="com.camera.universal.ZOOM_RECORD" />
+                <action android:name="com.camera.universal.STOP_RECORD" />
+                <action android:name="com.camera.universal.START_4K" />
+                <action android:name="com.camera.universal.START_ZOOM" />
+                <action android:name="com.camera.universal.STOP" />
+                <action android:name="com.camera.universal.STOP_RECORDING" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_4k" />
+            <meta-data
+                android:name="android.appwidget.provider_zoom"
+                android:resource="@xml/widget_info_zoom" />
+        </receiver>
+
+    </application>
 </manifest>

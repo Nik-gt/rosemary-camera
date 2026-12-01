@@ -1,6 +1,25 @@
-<!-- File: app/src/main/res/values/strings.xml -->
 <resources>
-    <string name="app_name">4K EIS Camera</string>
-    <string name="shortcut_short_label">4k EIS</string>
-    <string name="shortcut_long_label">Быстрая запись 4k EIS</string>
+    <string name="app_name">My Universal Camera</string>
+    <string name="mode_4k_eis">4K EIS</string>
+    <string name="mode_4k_eis_desc">Базовый режим 4K 30fps с EIS</string>
+    <string name="mode_zoom_15">1.5x Zoom/1080</string>
+    <string name="mode_zoom_15_desc">Увеличение 1.5x в 1080p</string>
+    <string name="mode_zoom_20">2.0x Zoom/1080</string>
+    <string name="mode_zoom_20_desc">Увеличение 2x в 1080p</string>
+    <string name="mode_night">🌙 Night</string>
+    <string name="mode_night_desc">Ночной зелёный, 4K EIS</string>
+    <string name="mode_night_zoom">🌙 Night Zoom/1080</string>
+    <string name="mode_night_zoom_desc">Ночной зелёный, 1080 зум</string>
+    <string name="mode_night_ultra">🌙 Night Ultra</string>
+    <string name="mode_night_ultra_desc">Зелёный + 4-in-1 + 15fps extra</string>
+    <string name="mode_night_ultra_color">🌙 Night Ultra Color</string>
+    <string name="mode_night_ultra_color_desc">Цветной + 4-in-1 + 15fps extra</string>
+    <string name="mode_settings">⚙️ Настройки</string>
+    <string name="btn_record">Запись</string>
+    <string name="btn_stop">Стоп</string>
+    <string name="service_recording">Запись…</string>
+    <string name="widget_title">Запись</string>
+    <string name="notification_channel_name">Фоновая запись</string>
+    <string name="shortcut_long_label">Запись видео 4K</string>
+    <string name="shortcut_short_label">4K</string>
 </resources>
