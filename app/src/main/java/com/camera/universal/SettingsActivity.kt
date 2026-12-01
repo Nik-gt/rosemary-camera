@@ -17,13 +17,13 @@ class SettingsActivity : AppCompatActivity() {
 
     private lateinit var spCodec: Spinner
     private lateinit var etBitrate: EditText
-    private lateinit var spVideoPreset: Spinner  // 4K30, 4K60, 2K30, 2K60, 1080p30, 1080p60
-    private lateinit var spAeMode: Spinner
+    private lateinit var spVideoPreset: Spinner  // 4K30, 2K30, 2K60, 1080p30, 1080p60
+    private lateinit var etAeMode: EditText
 
     // Тогглы
     private lateinit var cb3dNR: Switch
-    private lateinit var spIsoLimit: Spinner
-    private lateinit var spMaxShutter: Spinner
+    private lateinit var etIsoLimit: EditText
+    private lateinit var etMaxShutter: EditText
     private lateinit var cbSuperNight: Switch
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -39,9 +39,9 @@ class SettingsActivity : AppCompatActivity() {
         spCodec = findViewById(R.id.spCodec)
         etBitrate = findViewById(R.id.etBitrate)
         spVideoPreset = findViewById(R.id.spVideoPreset)
-        spAeMode = findViewById(R.id.spAeMode)
-        spIsoLimit = findViewById(R.id.spIsoLimit)
-        spMaxShutter = findViewById(R.id.spMaxShutter)
+        etAeMode = findViewById(R.id.etAeMode)
+        etIsoLimit = findViewById(R.id.etIsoLimit)
+        etMaxShutter = findViewById(R.id.etMaxShutter)
 
         cb3dNR = findViewById(R.id.cb3dNR)
         cbSuperNight = findViewById(R.id.cbSuperNight)
@@ -55,45 +55,17 @@ class SettingsActivity : AppCompatActivity() {
             "1080p (1920×1080) @ 30fps",
             "1080p (1920×1080) @ 60fps"
         ))
-        spMaxShutter.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, arrayOf(
-            "1/60",
-            "1/125",
-            "1/250",
-            "1/500",
-            "1/1000",
-            "1/2000",
-            "1/4000"
-        ))
-        spAeMode.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, arrayOf(
-            "Auto 30-30",
-            "Auto 15-30",
-            "Auto 1-30"
-        ))
 
-        // Предел ISO: камера не поднимает чувствительность выше.
-        spIsoLimit.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, arrayOf(
-            "Авто (до 6400)",
-            "6400",
-            "3200",
-            "1600",
-            "800",
-            "400",
-            "200"
-        ))
-
-        // Супер-ночной режим
-        cbSuperNight = findViewById(R.id.cbSuperNight)
-
-        // Restore saved values
+        // Восстановить сохранённые значения
         restoreSettings()
 
         // Auto-save on every change
         spCodec.setOnItemSelectedListener(createAutoSaveListener())
         etBitrate.addTextChangedListener { _ -> saveSettings() }
         spVideoPreset.setOnItemSelectedListener(createAutoSaveListener())
-        spAeMode.setOnItemSelectedListener(createAutoSaveListener())
-        spIsoLimit.setOnItemSelectedListener(createAutoSaveListener())
-        spMaxShutter.setOnItemSelectedListener(createAutoSaveListener())
+        etAeMode.addTextChangedListener { _ -> saveSettings() }
+        etIsoLimit.addTextChangedListener { _ -> saveSettings() }
+        etMaxShutter.addTextChangedListener { _ -> saveSettings() }
         cb3dNR.setOnCheckedChangeListener { _, _ -> saveSettings() }
         cbSuperNight.setOnCheckedChangeListener { _, _ -> saveSettings() }
     }
@@ -107,16 +79,16 @@ class SettingsActivity : AppCompatActivity() {
         val codecIdx = prefs.getInt("codec", 0)
         val bitrate = prefs.getInt("bitrate", 50)
         val fpsIdx = prefs.getInt("fps", 0)
-        val aeIdx = prefs.getInt("aeMode", 0)
-        val isoIdx = prefs.getInt("isoLimit", 0)
-        val shutterIdx = prefs.getInt("maxShutter", 0)
+        val aeMode = prefs.getInt("aeMode", 30)
+        val isoLimit = prefs.getInt("isoLimit", 1600)
+        val maxShutter = prefs.getInt("maxShutter", 4000)
 
         spCodec.setSelection(codecIdx)
         etBitrate.setText(bitrate.toString())
         spVideoPreset.setSelection(fpsIdx)
-        spAeMode.setSelection(aeIdx)
-        spIsoLimit.setSelection(isoIdx)
-        spMaxShutter.setSelection(shutterIdx)
+        etAeMode.setText(aeMode.toString())
+        etIsoLimit.setText(isoLimit.toString())
+        etMaxShutter.setText(maxShutter.toString())
 
         cb3dNR.isChecked = prefs.getBoolean("nr3d", true)
         cbSuperNight.isChecked = prefs.getBoolean("superNight", false)
@@ -126,9 +98,9 @@ class SettingsActivity : AppCompatActivity() {
         editPrefs.putInt("codec", spCodec.selectedItemPosition)
             .putInt("bitrate", etBitrate.text?.toString()?.toIntOrNull() ?: 50)
             .putInt("fps", spVideoPreset.selectedItemPosition)
-            .putInt("aeMode", spAeMode.selectedItemPosition)
-            .putInt("isoLimit", spIsoLimit.selectedItemPosition)
-            .putInt("maxShutter", spMaxShutter.selectedItemPosition)
+            .putInt("aeMode", etAeMode.text?.toString()?.toIntOrNull() ?: 30)
+            .putInt("isoLimit", etIsoLimit.text?.toString()?.toIntOrNull() ?: 1600)
+            .putInt("maxShutter", etMaxShutter.text?.toString()?.toIntOrNull() ?: 4000)
             .putBoolean("nr3d", cb3dNR.isChecked)
             .putBoolean("superNight", cbSuperNight.isChecked)
             .apply()

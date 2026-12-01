@@ -13,6 +13,7 @@ import android.hardware.camera2.params.OutputConfiguration
 import android.hardware.camera2.params.SessionConfiguration
 import android.hardware.camera2.params.TonemapCurve
 import android.hardware.camera2.params.ColorSpaceTransform
+import android.util.Log
 import android.media.MediaRecorder
 import android.net.Uri
 import android.os.*
@@ -75,10 +76,6 @@ class MainActivity : AppCompatActivity() {
 	private lateinit var btnTorch: Button
 	private var isTorchOn = false
 	private var currentBuilder: CaptureRequest.Builder? = null
-
-	// Кнопка «Ночной режим» (ручное удлинение затвора при нехватке света)
-	private lateinit var btnNightMode: Button
-	private var isNightModeOn = false
 
 	// Переменные для метрик производительности
 	private lateinit var tvFrameTime: TextView
@@ -488,25 +485,6 @@ private fun initBackgroundMode() {
 		(window.decorView as ViewGroup).addView(btnTorch, frameParams)
 		
 		btnTorch.setOnClickListener { toggleTorch() }
-		
-		// Кнопка «Ночной режим» — удлиняет затвор при нехватке света.
-		// Подсвечивается только тогда, когда камера уже на макс. ISO и картинка тёмная.
-		btnNightMode = Button(this).apply {
-			text = "🌙 Ночь"
-			setBackgroundColor(Color.argb(150, 0, 0, 0))
-			setTextColor(Color.WHITE)
-			textSize = 18f
-		}
-		val nightParams = android.widget.FrameLayout.LayoutParams(
-			android.widget.FrameLayout.LayoutParams.WRAP_CONTENT,
-			android.widget.FrameLayout.LayoutParams.WRAP_CONTENT).apply {
-			gravity = Gravity.BOTTOM or Gravity.START
-			marginStart = 32
-			bottomMargin = 120
-		}
-		(window.decorView as ViewGroup).addView(btnNightMode, nightParams)
-		btnNightMode.setOnClickListener { toggleNightMode() }
-		updateNightButton()
 	}
 
     // Переключение фонарика (логика FreeDCam)
@@ -556,41 +534,6 @@ private fun initBackgroundMode() {
 		}
 	}
 
-	// Переключение ручного ночного режима (удлинение затвора до 1/30 ради яркости)
-	private fun toggleNightMode() {
-		isNightModeOn = !isNightModeOn
-		updateNightButton()
-		// Пересобираем повторяющийся запрос, чтобы применить новый FPS-диапазон
-		if (cameraDevice != null) {
-			val localPreview = previewSurface
-			val localRecorder = recorderSurface
-			val torch = isTorchOn
-			val session = if (isRecording) recordSession else previewSession
-			if (session != null && localPreview != null) {
-				backgroundHandler?.post {
-					try {
-						val b = cameraDevice!!.createCaptureRequest(CameraDevice.TEMPLATE_RECORD)
-						configureVideoRequest(b, localPreview, localRecorder, torch, VIDEO_RECORD_CONTROL_START)
-						session.setRepeatingRequest(b.build(), performanceCallback, backgroundHandler)
-					} catch (e: Exception) { e.printStackTrace() }
-				}
-			}
-		}
-	}
-
-	// Подсвечиваем кнопку «Ночь» только при нехватке света (ISO на макс.)
-	private fun updateNightButton() {
-		runOnUiThread {
-			val needsLight = latestIso > 0 && latestIso >= getIsoLimitFromSettings()
-			if (needsLight) {
-				btnNightMode.setBackgroundColor(Color.rgb(40, 40, 50))
-				btnNightMode.setTextColor(Color.rgb(255, 220, 80))
-			} else {
-				btnNightMode.setBackgroundColor(Color.argb(150, 0, 0, 0))
-				btnNightMode.setTextColor(Color.WHITE)
-			}
-		}
-	}
 	private val performanceCallback = object : CameraCaptureSession.CaptureCallback() {
 		override fun onCaptureCompleted(
 			session: CameraCaptureSession,
@@ -637,9 +580,6 @@ private fun initBackgroundMode() {
 					)
 				}
 				
-				// 2.1. Обновляем подсветку ночной кнопки (если нехватка света)
-				updateNightButton()
-				
 				// 3. Обнуляем накопители
 				frameCount = 0L
 				totalFrameTimeUs = 0L
@@ -668,7 +608,6 @@ private fun initBackgroundMode() {
 	// Ночной режим удлиняет затвор (позволяет ниже 1/30) ради яркости.
 	private fun getEffectiveAeFpsRange(): Pair<Int, Int> {
 		if (isSuperNightEnabled()) return Pair(1, 30)
-		if (isNightModeOn) return Pair(15, 30)
 		return getAeFpsFromSettings()
 	}
 
@@ -779,41 +718,24 @@ private fun initBackgroundMode() {
 
     private fun getAeFpsFromSettings(): Pair<Int,Int> {
         val prefs = getSharedPreferences("camera_settings", MODE_PRIVATE)
-        val aeMode = prefs.getInt("aeMode", 0)
-        return when (aeMode) {
-            0 -> Pair(30, 30)
-            1 -> Pair(15, 30)
-            2 -> Pair(1, 30)
-            else -> Pair(30, 30)
-        }
-    }
-
-    private fun getIsoLimitFromSettings(): Int {
-        val prefs = getSharedPreferences("camera_settings", MODE_PRIVATE)
-        return when (prefs.getInt("isoLimit", 0)) {
-            0 -> 6400
-            1 -> 6400
-            2 -> 3200
-            3 -> 1600
-            4 -> 800
-            5 -> 400
-            6 -> 200
-            else -> 1600
-        }
+        val minFps = prefs.getInt("aeMode", 30)
+        if (minFps <= 0) return Pair(30, 30)
+        val maxFps = Math.min(30, minFps)
+        return Pair(minFps, maxFps)
     }
 
     private fun getMaxShutterMicros(): Int {
         val prefs = getSharedPreferences("camera_settings", MODE_PRIVATE)
-        return when (prefs.getInt("maxShutter", 6)) {
-            0 -> 16667   // 1/60
-            1 -> 8000    // 1/125
-            2 -> 4000    // 1/250
-            3 -> 2000    // 1/500
-            4 -> 1000    // 1/1000
-            5 -> 500     // 1/2000
-            6 -> 250     // 1/4000
-            else -> 250
-        }
+        val denom = prefs.getInt("maxShutter", 4000)
+        if (denom <= 0) return 250
+        val us = Math.round(1000000.0 / denom).toInt()
+        return maxOf(us, 100)
+    }
+
+    private fun getIsoLimitFromSettings(): Int {
+        val prefs = getSharedPreferences("camera_settings", MODE_PRIVATE)
+        val iso = prefs.getInt("isoLimit", 1600)
+        return if (iso <= 0) 1600 else iso
     }
 
     private fun isSuperNightEnabled(): Boolean {
@@ -1146,9 +1068,11 @@ private fun initBackgroundMode() {
 		
 		// Максимальный затвор (минимальная экспозиция)
 		val maxShutter = getMaxShutterMicros()
+		Log.d("CAMERA", "MaxShutter applied: ${maxShutter}us ($1000000/maxShutter s)")
 		setVendorTag(builder, "com.mediatek.3afeature.aeShutterSpeed", maxShutter)
 		
 		val aeRange = getEffectiveAeFpsRange()
+		Log.d("CAMERA", "AE range: ${aeRange.first}-${aeRange.second} fps")
 		builder.set(CaptureRequest.CONTROL_AE_TARGET_FPS_RANGE, android.util.Range(aeRange.first, aeRange.second))
 		
 		var cropRect = ModeConfig.getCropRect(currentMode)

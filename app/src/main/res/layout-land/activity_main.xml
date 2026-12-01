@@ -9,16 +9,6 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
 
-    <!-- Фонарик (верх-справа) -->
-    <Button
-        android:id="@+id/btnTorch"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="top|end"
-        android:layout_margin="16dp"
-        android:text="🔦"
-        android:textSize="20sp"
-        android:backgroundTint="#60000000" />
 
     <!-- Центральная панель (зум + стат + таймер + кнопка) — справа по вертикали -->
     <LinearLayout
@@ -120,27 +110,6 @@
             android:text="4K"
             android:textSize="12sp"
             android:backgroundTint="#888888" />
-        <Button
-            android:id="@+id/btnNightZoom"
-            android:layout_width="0dp"
-            android:layout_height="44dp"
-            android:layout_weight="1"
-            android:text="1.5× Night"
-            android:textSize="10sp" />
-        <Button
-            android:id="@+id/btnNightUltra"
-            android:layout_width="0dp"
-            android:layout_height="44dp"
-            android:layout_weight="1"
-            android:text="4K Night"
-            android:textSize="10sp" />
-        <Button
-            android:id="@+id/btnNightColor"
-            android:layout_width="0dp"
-            android:layout_height="44dp"
-            android:layout_weight="1"
-            android:text="Color"
-            android:textSize="10sp" />
         <Button
             android:id="@+id/btnSettings"
             android:layout_width="0dp"

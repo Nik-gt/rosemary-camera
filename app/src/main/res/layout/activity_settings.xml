@@ -34,7 +34,7 @@
 
         <EditText android:id="@+id/etBitrate"
             android:layout_width="match_parent"
-            android:layout_height="64dp"
+            android:layout_height="32dp"
             android:layout_marginTop="4dp"
             android:layout_marginBottom="4dp"
             android:hint="50"
@@ -86,39 +86,66 @@
             android:textColor="#FFFFFF"
             android:layout_marginTop="16dp" />
 
-        <Spinner android:id="@+id/spIsoLimit"
+        <EditText android:id="@+id/etIsoLimit"
             android:layout_width="match_parent"
-            android:layout_height="64dp"
+            android:layout_height="32dp"
             android:layout_marginTop="4dp"
-            android:layout_marginBottom="4dp" />
+            android:layout_marginBottom="4dp"
+            android:hint="1600"
+            android:text="1600"
+            android:inputType="number"
+            android:background="#333333"
+            android:padding="8dp"
+            android:gravity="center"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#999999"
+            android:textSize="18sp" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="⏱️ Макс. затвор"
+            android:text="⏱️ Макс. затвор (1/с)"
             android:textSize="16sp"
             android:textColor="#FFFFFF"
             android:layout_marginTop="16dp" />
 
-        <Spinner android:id="@+id/spMaxShutter"
+        <EditText android:id="@+id/etMaxShutter"
             android:layout_width="match_parent"
-            android:layout_height="64dp"
+            android:layout_height="32dp"
             android:layout_marginTop="4dp"
-            android:layout_marginBottom="4dp" />
+            android:layout_marginBottom="4dp"
+            android:hint="4000"
+            android:text="4000"
+            android:inputType="number"
+            android:background="#333333"
+            android:padding="8dp"
+            android:gravity="center"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#999999"
+            android:textSize="18sp" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="🔇 AE Mode (диапазон FPS = нижний предел затвора)"
+            android:text="🔇 AE Mode (мин. FPS, напр. 30 для 1/30)"
             android:textSize="16sp"
             android:textColor="#FFFFFF"
             android:layout_marginTop="16dp" />
 
-        <Spinner android:id="@+id/spAeMode"
+        <EditText android:id="@+id/etAeMode"
             android:layout_width="match_parent"
-            android:layout_height="64dp"
+            android:layout_height="32dp"
             android:layout_marginTop="4dp"
-            android:layout_marginBottom="4dp" />
+            android:layout_marginBottom="4dp"
+            android:hint="30"
+            android:text="30"
+            android:inputType="number"
+            android:background="#333333"
+            android:padding="8dp"
+            android:gravity="center"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#999999"
+            android:textSize="18sp" />
 
         <TextView
             android:layout_width="wrap_content"
