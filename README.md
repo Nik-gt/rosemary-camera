@@ -5,7 +5,7 @@
 ## 📱 Target Device
 
 - **POCO M5S** (MIUI 14 / Android 13)
-- Chipset: MediaTek Helio G99
+- Chipset: MediaTek Helio G95
 - Sensor: OV64B 4624×3472, Camera HAL Level 3
 - Max video: 3840×2160 @ 30fps (33.3ms delay)
 
@@ -18,28 +18,18 @@
 | 3 | 2.0x Zoom | 1920×1080 | 30 | EIS | — | — |
 | 4 | 🌙 Night | 3840×2160 | 30 | EIS | GREEN | — |
 | 5 | 🌙 Night Zoom | 1920×1080 | 30 | EIS | GREEN | — |
-| 6 | 🌙 Night Ultra | 3840×2160 | 15 | EIS | GREEN | 4-in-1 |
-| 7 | 🌙 Night Ultra Color | 3840×2160 | 15 | EIS | COLOR | 4-in-1 |
+| 6 | 🌙 Night Ultra | 3840×2160 | 15 | EIS | GREEN | - |
+| 7 | 🌙 Night Ultra Color | 3840×2160 | 15 | EIS | COLOR | - |
 
 ## 🛠 Фичи
 
 - **Вендорные теги MTK/Xiaomi** — прямой доступ к HAL через Camera2 API
 - **Фоновая запись** — запись через виджет на рабочем столе, приложение сворачивается
 - **Ночной режим** — удлинение выдержки, отключение AE/AWB, цветная коррекция
-- **PixelBinning (4-in-1)** — удвоение светочувствительности ночью
 - **Виджеты** — быстрый старт записи одним нажатием
 - **Настраиваемый bitrate** — 50 / 70 / 100 МБ/с, 3DNR, ISO limit
 - **Фонарик** — программное управление TORCH
 
-## 📦 Сборка
-
-```bash
-cd MyUniversalCamera
-gradlew assembleDebug    # debug APK
-gradlew assembleRelease  # release APK
-```
-
-APK будет лежать в `app/build/outputs/apk/` с именем `rosemary-camera-V.0.1.1.apk`
 
 ## 📂 Структура
 
