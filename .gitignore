@@ -3,6 +3,11 @@ build/
 .gradle/
 !build/outputs/apk/release/*.apk
 
+# Keystore
+*.keystore
+*.jks
+Keystore/
+
 # IDE
 .idea/
 *.iml
