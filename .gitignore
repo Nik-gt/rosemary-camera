@@ -1,3 +1,4 @@
+.gitignore
 # Build outputs
 build/
 .gradle/
@@ -20,3 +21,4 @@ ADB_IP.txt
 
 # Old broken build script
 !build-project-to-apk-gradle.bat
+
