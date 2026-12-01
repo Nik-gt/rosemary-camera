@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Вертикальная линия от круга вверх (портрет) -->
+    <item
+        android:left="50dp"
+        android:top="0dp"
+        android:right="50dp"
+        android:bottom="40dp">
+        <shape android:shape="line">
+            <stroke
+                android:width="2dp"
+                android:color="#FFFFFF" />
+        </shape>
+    </item>
+    <!-- Круг с прозрачным фоном и белой обводкой -->
+    <item
+        android:top="36dp"
+        android:bottom="4dp">
+        <shape android:shape="oval">
+            <stroke
+                android:width="2dp"
+                android:color="#FFFFFF" />
+        </shape>
+    </item>
+</layer-list>
