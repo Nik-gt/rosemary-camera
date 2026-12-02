@@ -572,7 +572,7 @@ private fun initBackgroundMode() {
 				// 2. Выводим на экран с метриками: FPS-конвейер, ISO и затвор
 				runOnUiThread {
 					tvFrameTime.text = String.format(
-						"Frame: %.1fms | Pipe: %.1fms | ISO %d | %s",
+						"Frame: %.1fms | Pipe: %.1fms\nISO %d %s",
 						avgFrameMs, avgPipeMs,
 						if (latestIso > 0) latestIso else 0,
 						formatShutter(latestShutterNs)
