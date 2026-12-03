@@ -89,15 +89,34 @@ class MainActivity : AppCompatActivity() {
 	private var latestIso = 0
 	private var latestShutterNs = 0L
 
-        // Фиксирует префабы. 4K60 убран — режим не поддерживается устройством.
-        // 0: 4K30, 1: 2K30, 2: 2K60, 3: 1080p30, 4: 1080p60
-        private val videoPresets = mapOf(
-            0 to Triple(3840, 2160, 30),
-            1 to Triple(2560, 1440, 30),
-            2 to Triple(2560, 1440, 60),
-            3 to Triple(1920, 1080, 30),
-            4 to Triple(1920, 1080, 60),
+        // Независимые списки: разрешения и кадры для сенсора и контейнера
+        private val sensorResolutions = arrayOf("3840x2160", "2560x1440", "1920x1080")
+        private val containerResolutions = arrayOf("3840x2160", "2560x1440", "1920x1080")
+        private val resolutionMap = mapOf(
+            "3840x2160" to kotlin.Pair(3840, 2160),
+            "2560x1440" to kotlin.Pair(2560, 1440),
+            "1920x1080" to kotlin.Pair(1920, 1080),
         )
+
+        // Индексы разрешений и FPS для сенсора/контейнера
+        private var sensorResIndex = 0
+        private var sensorFpsIndex = 30      // поле ввода FPS, не index
+        private var containerResIndex = 0
+        private var containerFpsIndex = 30   // поле ввода FPS, не index
+
+        // Получить разрешение сенсора (w, h)
+        private fun getSensorSize(): Triple<Int,Int,Int> {
+            val mapVal: Pair<Int,Int>? = resolutionMap[sensorResolutions[sensorResIndex]]
+            val (w, h) = mapVal ?: (Pair(3840, 2160))
+            return Triple(w, h, sensorFpsIndex)
+        }
+
+        // Получить разрешение контейнера (w, h, fps)
+        private fun getContainerSizeAndFps(): Triple<Int,Int,Int> {
+            val mapVal: Pair<Int,Int>? = resolutionMap[containerResolutions[containerResIndex]]
+            val (w, h) = mapVal ?: (Pair(3840, 2160))
+            return Triple(w, h, containerFpsIndex)
+        }
 
     companion object {
         // 32772 в hex = 0x8004. Кастомный Operation Mode для MTK/Xiaomi Video Session
@@ -134,6 +153,13 @@ class MainActivity : AppCompatActivity() {
 		activeInstance = this
 		
 		val isQuickRecord = intent?.getBooleanExtra("EXTRA_QUICK_RECORD", false) == true
+		
+		// Загрузить сохранённые индексы разрешений и FPS сенсора/контейнера
+		val prefs = getSharedPreferences("camera_settings", MODE_PRIVATE)
+		sensorResIndex = prefs.getInt("sensorRes", 0)
+		sensorFpsIndex = prefs.getInt("sensorFps", 30)
+		containerResIndex = prefs.getInt("containerRes", 0)
+		containerFpsIndex = prefs.getInt("containerFps", 60)
 		
 		// Если уже пишем и пришел сигнал из виджета - останавливаем и закрываемся
 		if (isQuickRecord && isRecording) {
@@ -717,24 +743,25 @@ private fun initBackgroundMode() {
 
     private fun getAeFpsFromSettings(): Pair<Int,Int> {
         val prefs = getSharedPreferences("camera_settings", MODE_PRIVATE)
-        val minFps = prefs.getInt("aeMode", 30)
-        if (minFps <= 0) return Pair(30, 30)
-        val maxFps = Math.min(30, minFps)
-        return Pair(minFps, maxFps)
+        val aeMin = prefs.getInt("aeMin", 30)
+        val aeMax = prefs.getInt("aeMax", 30)
+        if (aeMin <= 0 || aeMax <= 0) return Pair(30, 30)
+        return Pair(aeMin, aeMax)
     }
 
     private fun getMaxShutterMicros(): Int {
         val prefs = getSharedPreferences("camera_settings", MODE_PRIVATE)
-        val denom = prefs.getInt("maxShutter", 4000)
-        if (denom <= 0) return 250
-        val us = Math.round(1000000.0 / denom).toInt()
-        return maxOf(us, 100)
+        val maxDenom = prefs.getInt("shutterMax", 4000)
+        val minDenom = prefs.getInt("shutterMin", 30)
+        if (maxDenom <= 0) return 250
+        val us = Math.round(1000000.0 / maxDenom).toInt()
+        return maxOf(us, Math.round(1000000.0 / minDenom).toInt())
     }
 
     private fun getIsoLimitFromSettings(): Int {
         val prefs = getSharedPreferences("camera_settings", MODE_PRIVATE)
-        val iso = prefs.getInt("isoLimit", 1600)
-        return if (iso <= 0) 1600 else iso
+        val isoMax = prefs.getInt("isoMax", 6400)
+        return if (isoMax <= 0) 6400 else isoMax
     }
 
     private fun isSuperNightEnabled(): Boolean {
@@ -742,10 +769,9 @@ private fun initBackgroundMode() {
         return prefs.getBoolean("superNight", false)
     }
 
+    // Контейнер (output stream): разрешение и FPS выходного файла
     private fun getVideoSizeAndFps(): Triple<Int,Int,Int> {
-        val prefs = getSharedPreferences("camera_settings", MODE_PRIVATE)
-        val fpsIdx = prefs.getInt("fps", 0)
-        return videoPresets[fpsIdx] ?: Triple(3840, 2160, 30)
+        return getContainerSizeAndFps()
     }
 
     private fun startRecording() {
@@ -784,9 +810,11 @@ private fun initBackgroundMode() {
             setOutputFormat(MediaRecorder.OutputFormat.MPEG_4)
             setOutputFile(fileDescriptor?.fileDescriptor)
 
-            val (vw, vh, vr) = getVideoSizeAndFps()
-            setVideoSize(vw, vh)
-            setVideoFrameRate(vr)
+            // Контейнер: разрешение выходного потока в файле
+            val (cw, ch, cfps) = getContainerSizeAndFps()
+            // MediaRecorder: выходной контейнер (w × h, fps)
+            setVideoSize(cw, ch)
+            setVideoFrameRate(cfps)
             setVideoEncoder(MediaRecorder.VideoEncoder.HEVC)
             setVideoEncodingBitRate(getBitrateFromSettings())
             //setOrientationHint(0)
@@ -804,7 +832,18 @@ private fun initBackgroundMode() {
 
         try {
             val previewConfig = OutputConfiguration(previewSurface!!)
+            val (cw, ch, _) = getContainerSizeAndFps()
             val recorderConfig = OutputConfiguration(recorderSurface!!)
+            // Контейнерное разрешение — размер выходного потока в HAL
+            // используем reflection (API >= 29, что соответствует minSdk этого проекта)
+            try {
+                val sWidthField = recorderConfig.javaClass.getDeclaredField("suggestedWidth")
+                sWidthField.isAccessible = true
+                sWidthField.setInt(recorderConfig, cw)
+                val sHeightField = recorderConfig.javaClass.getDeclaredField("suggestedHeight")
+                sHeightField.isAccessible = true
+                sHeightField.setInt(recorderConfig, ch)
+            } catch (_: NoSuchFieldException) {}
             val outputConfigs = listOf(previewConfig, recorderConfig)
 
             val executor: Executor = ContextCompat.getMainExecutor(this)
@@ -1075,12 +1114,12 @@ private fun initBackgroundMode() {
 		builder.set(CaptureRequest.CONTROL_AE_TARGET_FPS_RANGE, android.util.Range(aeRange.first, aeRange.second))
 		
 		var cropRect = ModeConfig.getCropRect(currentMode)
-		// Скейнинг кропа под разрешение вывода: для 2K/1K урезаем область
+		// Скейнинг кропа под разрешение СЕНСОРА (не контейнера!): для 2K/1K урезаем область
 		// сенсора в той же пропорции, что и 4K (центр + соотношение сторон
 		// сохраняются), чтобы HAL делал чистое считывание и картинка не «плыла».
-		val (vw, _, _) = getVideoSizeAndFps()
-		if (vw < 3840 && zoomMultiplier <= 1.0f) {
-			cropRect = ModeConfig.scaleCrop(cropRect, vw.toFloat() / 3840f)
+		val (sw, _, _) = getSensorSize()
+		if (sw < 3840 && zoomMultiplier <= 1.0f) {
+			cropRect = ModeConfig.scaleCrop(cropRect, sw.toFloat() / 3840f)
 		}
 		if (zoomMultiplier > 1.0f) {
 			val zw = zoomMultiplier

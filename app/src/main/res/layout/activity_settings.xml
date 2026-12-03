@@ -52,16 +52,64 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="🎬 Видео (разрешение + FPS)"
+            android:text="🎬 Сенсор"
             android:textSize="16sp"
             android:textColor="#FFFFFF"
             android:layout_marginTop="16dp" />
 
-        <Spinner android:id="@+id/spVideoPreset"
+        <Spinner android:id="@+id/spSensorRes"
             android:layout_width="match_parent"
             android:layout_height="64dp"
             android:layout_marginTop="4dp"
             android:layout_marginBottom="4dp" />
+
+        <EditText android:id="@+id/etSensorFps"
+            android:layout_width="match_parent"
+            android:layout_height="32dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="4dp"
+            android:hint="FPS (напр. 30)"
+            android:text="30"
+            android:inputType="number"
+            android:background="#333333"
+            android:padding="4dp"
+            android:gravity="center"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#999999"
+            android:textSize="18sp"
+            android:lines="1"
+            android:maxLines="1" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="🎞 Контейнер"
+            android:textSize="16sp"
+            android:textColor="#FFFFFF"
+            android:layout_marginTop="16dp" />
+
+        <Spinner android:id="@+id/spContainerRes"
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="4dp" />
+
+        <EditText android:id="@+id/etContainerFps"
+            android:layout_width="match_parent"
+            android:layout_height="32dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="4dp"
+            android:hint="FPS (напр. 60)"
+            android:text="60"
+            android:inputType="number"
+            android:background="#333333"
+            android:padding="4dp"
+            android:gravity="center"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#999999"
+            android:textSize="18sp"
+            android:lines="1"
+            android:maxLines="1" />
 
         <TextView
             android:layout_width="wrap_content"
@@ -88,22 +136,18 @@
             android:textColor="#FFFFFF"
             android:layout_marginTop="16dp" />
 
-        <EditText android:id="@+id/etIsoLimit"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="32dp"
             android:layout_marginTop="4dp"
             android:layout_marginBottom="4dp"
-            android:hint="1600"
-            android:text="1600"
-            android:inputType="number"
             android:background="#333333"
-            android:padding="4dp"
-            android:gravity="center"
-            android:textColor="#FFFFFF"
-            android:textColorHint="#999999"
-            android:textSize="18sp"
-            android:lines="1"
-            android:maxLines="1" />
+            android:orientation="horizontal">
+            <TextView android:layout_width="wrap_content" android:layout_height="match_parent" android:text="1/" android:gravity="center_vertical" android:textColor="#999999" android:textSize="18sp" android:paddingStart="8dp"/>
+            <EditText android:id="@+id/etIsoMin" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="50" android:inputType="number" android:background="@android:color/transparent" android:padding="4dp" android:gravity="center" android:textColor="#FFFFFF" android:textColorHint="#999999" android:textSize="18sp" android:lines="1" android:maxLines="1" android:layout_marginEnd="2dp"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="match_parent" android:text=" - 1/" android:gravity="center_vertical" android:textColor="#999999" android:textSize="18sp" android:padding="4dp"/>
+            <EditText android:id="@+id/etIsoMax" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="6400" android:inputType="number" android:background="@android:color/transparent" android:padding="4dp" android:gravity="center" android:textColor="#FFFFFF" android:textColorHint="#999999" android:textSize="18sp" android:lines="1" android:maxLines="1" android:layout_marginStart="2dp" android:layout_marginEnd="8dp"/>
+        </LinearLayout>
 
         <TextView
             android:layout_width="wrap_content"
@@ -113,47 +157,38 @@
             android:textColor="#FFFFFF"
             android:layout_marginTop="16dp" />
 
-        <EditText android:id="@+id/etMaxShutter"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="32dp"
             android:layout_marginTop="4dp"
             android:layout_marginBottom="4dp"
-            android:hint="4000"
-            android:text="4000"
-            android:inputType="number"
             android:background="#333333"
-            android:padding="4dp"
-            android:gravity="center"
-            android:textColor="#FFFFFF"
-            android:textColorHint="#999999"
-            android:textSize="18sp"
-            android:lines="1"
-            android:maxLines="1" />
+            android:orientation="horizontal">
+            <TextView android:layout_width="wrap_content" android:layout_height="match_parent" android:text="1/" android:gravity="center_vertical" android:textColor="#999999" android:textSize="18sp" android:paddingStart="8dp"/>
+            <EditText android:id="@+id/etShutterMax" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="4000" android:inputType="number" android:background="@android:color/transparent" android:padding="4dp" android:gravity="center" android:textColor="#FFFFFF" android:textColorHint="#999999" android:textSize="18sp" android:lines="1" android:maxLines="1" android:layout_marginEnd="2dp"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="match_parent" android:text=" - 1/" android:gravity="center_vertical" android:textColor="#999999" android:textSize="18sp" android:padding="4dp"/>
+            <EditText android:id="@+id/etShutterMin" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="30" android:inputType="number" android:background="@android:color/transparent" android:padding="4dp" android:gravity="center" android:textColor="#FFFFFF" android:textColorHint="#999999" android:textSize="18sp" android:lines="1" android:maxLines="1" android:layout_marginStart="2dp" android:layout_marginEnd="8dp"/>
+        </LinearLayout>
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="🔇 AE Mode (мин. FPS, напр. 30 для 1/30)"
+            android:text="🔇 AE Mode (мин. FPS - макс. FPS)"
             android:textSize="16sp"
             android:textColor="#FFFFFF"
             android:layout_marginTop="16dp" />
 
-        <EditText android:id="@+id/etAeMode"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="32dp"
             android:layout_marginTop="4dp"
             android:layout_marginBottom="4dp"
-            android:hint="30"
-            android:text="30"
-            android:inputType="number"
             android:background="#333333"
-            android:padding="4dp"
-            android:gravity="center"
-            android:textColor="#FFFFFF"
-            android:textColorHint="#999999"
-            android:textSize="18sp"
-            android:lines="1"
-            android:maxLines="1" />
+            android:orientation="horizontal">
+            <EditText android:id="@+id/etAeMin" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="30" android:inputType="number" android:background="@android:color/transparent" android:padding="4dp" android:gravity="center" android:textColor="#FFFFFF" android:textColorHint="#999999" android:textSize="18sp" android:lines="1" android:maxLines="1" android:layout_marginStart="8dp"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="match_parent" android:text=" - " android:gravity="center_vertical" android:textColor="#999999" android:textSize="18sp" android:padding="4dp"/>
+            <EditText android:id="@+id/etAeMax" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="30" android:inputType="number" android:background="@android:color/transparent" android:padding="4dp" android:gravity="center" android:textColor="#FFFFFF" android:textColorHint="#999999" android:textSize="18sp" android:lines="1" android:maxLines="1" android:layout_marginEnd="8dp"/>
+        </LinearLayout>
 
         <TextView
             android:layout_width="wrap_content"
